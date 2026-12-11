@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資訊差工作單生成器</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f5f7fa;
+  color: #263445;
+}
+
+header {
+  background: #29465b;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+main {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  margin-top: 8px;
+  border: 1px solid #ccd5dd;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 22px;
+  padding: 12px 20px;
+  background: #29465b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover { background: #3c617b; }
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f0f4f7;
+  border-radius: 8px;
+  line-height: 1.8;
+}
+
+.result pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #29465b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>資訊差工作單生成器</h1>
+  <p>設計互動式華語溝通任務，提升學生口語表達能力</p>
+</header>
+
+<main>
+
+<h2>活動資料設定</h2>
+
+<label for="topic">一、活動主題</label>
+<input id="topic" placeholder="例如：安排週末活動">
+
+<label for="level">二、學習者程度</label>
+<select id="level">
+  <option>初級</option>
+  <option>中級</option>
+  <option>高級</option>
+</select>
+
+<label for="students">三、學習者人數</label>
+<select id="students">
+  <option>兩人一組</option>
+  <option>三人一組</option>
+  <option>四人一組</option>
+</select>
+
+<label for="grammar">四、希望練習的語法或句型</label>
+<textarea id="grammar" placeholder="例如：你什麼時候有空？、我們可以……"></textarea>
+
+<label for="task">五、活動任務</label>
+<textarea id="task" placeholder="例如：學生 A 和 B 必須互相詢問時間，安排共同的週末活動。"></textarea>
+
+<label for="time">六、活動時間</label>
+<select id="time">
+  <option>5 分鐘</option>
+  <option>10 分鐘</option>
+  <option>15 分鐘</option>
+  <option>20 分鐘</option>
+</select>
+
+<button onclick="generateWorksheet()">產生工作單</button>
+
+<div id="result" class="result">
+  <p>產生的資訊差工作單將顯示在這裡。</p>
+</div>
+
+<button onclick="copyWorksheet()">複製工作單</button>
+
+<br>
+<a class="back" href="index.html">← 返回首頁</a>
+
+</main>
+
+<script>
+function generateWorksheet() {
+  const topic = document.getElementById("topic").value.trim();
+  const level = document.getElementById("level").value;
+  const students = document.getElementById("students").value;
+  const grammar = document.getElementById("grammar").value.trim();
+  const task = document.getElementById("task").value.trim();
+  const time = document.getElementById("time").value;
+
+  if (!topic || !task) {
+    alert("請輸入活動主題和活動任務！");
+    return;
+  }
+
+  const worksheet =
+`【華語資訊差活動工作單】
+
+一、活動基本資料
+活動主題：${topic}
+學習者程度：${level}
+分組方式：${students}
+活動時間：${time}
+
+二、活動目標
+透過資訊交換，練習華語提問、回答及溝通能力。
+
+三、活動任務
+${task}
+
+四、語言練習重點
+${grammar || "依照活動情境練習日常提問與回答。"}
+
+五、學生 A 工作單
+1. 閱讀自己所持有的資訊。
+2. 向同伴詢問缺少的資料。
+3. 記錄同伴提供的答案。
+4. 不可以直接看同伴的工作單。
+
+六、學生 B 工作單
+1. 閱讀自己所持有的資訊。
+2. 向同伴詢問缺少的資料。
+3. 記錄同伴提供的答案。
+4. 不可以直接看同伴的工作單。
+
+七、參考句型
+A：請問，你知道……嗎？
+B：我知道……。
+A：我們可以……嗎？
+B：可以，因為……。
+
+八、完成任務
+請兩位學生交換資訊，合作完成任務，並向全班分享結果。
+
+九、教師評量
+1. 是否能正確提出問題？
+2. 是否能理解同伴的回答？
+3. 是否能使用指定語法？
+4. 是否成功完成資訊交換？`;
+
+  document.getElementById("result").innerHTML =
+    "<pre>" + escapeHTML(worksheet) + "</pre>";
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function copyWorksheet() {
+  const result = document.getElementById("result").innerText;
+
+  if (result.includes("產生的資訊差工作單將顯示在這裡")) {
+    alert("請先產生工作單！");
+    return;
+  }
+
+  navigator.clipboard.writeText(result)
+    .then(() => alert("工作單已複製！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+
+
+<section style="margin: 25px 0; padding: 20px; background: #f1eef8; border-radius: 10px;">
+    <h2>Lumi 互動教材製作</h2>
+
+    <p>
+        將 Information Gap 活動轉化為互動式教材，
+        例如選擇題、填空題、配對活動及互動影片。
+    </p>
+
+    <a href="https://lumi.education/en/"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="display: inline-block; padding: 10px 18px;
+       background: #684a83; color: white;
+       text-decoration: none; border-radius: 6px;">
+        開啟 Lumi 教材編輯器
+    </a>
+
+    <h3>使用流程</h3>
+    <ol>
+        <li>先使用本工具產生 Information Gap 活動。</li>
+        <li>複製活動內容及學生任務。</li>
+        <li>開啟 Lumi，選擇適合的 H5P 活動類型。</li>
+        <li>將活動內容整理成選擇題、填空題或配對活動。</li>
+        <li>完成後預覽並測試互動效果。</li>
+        <li>匯出教材或分享活動給學生。</li>
+    </ol>
+
+    <p>
+        教學建議：可將 A、B 學生的不同資訊設計成
+        不同題目，讓學生必須透過互相提問才能完成任務。
+    </p>
+</section>
+
+</body>
+</html>

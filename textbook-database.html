@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教材比對資料庫</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f5f7fa;
+  color: #263445;
+}
+
+header {
+  background: #29465b;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+main {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  margin-top: 8px;
+  border: 1px solid #ccd5dd;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 20px;
+  padding: 11px 20px;
+  background: #29465b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover { background: #3c617b; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+}
+
+th, td {
+  border: 1px solid #dce3e9;
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eaf0f4;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #29465b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>教材比對資料庫</h1>
+  <p>整理與比較不同華語教材的教學內容</p>
+</header>
+
+<main>
+
+<h2>教材資料輸入</h2>
+
+<label for="book1">一、教材 A 名稱</label>
+<input id="book1" placeholder="例如：當代中文課程">
+
+<label for="volume1">二、教材 A 冊數或單元</label>
+<input id="volume1" placeholder="例如：第二冊，第三課">
+
+<label for="content1">三、教材 A 教學內容</label>
+<textarea id="content1" placeholder="例如：生詞：工作、公司；語法：才"></textarea>
+
+<label for="book2">四、教材 B 名稱</label>
+<input id="book2" placeholder="例如：新版實用視聽華語">
+
+<label for="volume2">五、教材 B 冊數或單元</label>
+<input id="volume2" placeholder="例如：第二冊，第五課">
+
+<label for="content2">六、教材 B 教學內容</label>
+<textarea id="content2" placeholder="例如：生詞：職員、辦公室；語法：已經"></textarea>
+
+<button onclick="compareBooks()">加入比較表</button>
+
+<h2>教材比較結果</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>教材 A</th>
+<th>教材 B</th>
+</tr>
+</thead>
+<tbody id="result">
+<tr>
+<td colspan="3">請先輸入教材資料，再按「加入比較表」。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<button onclick="copyTable()">複製比較結果</button>
+
+<br>
+<a class="back" href="index.html">← 返回首頁</a>
+
+</main>
+
+<script>
+function compareBooks() {
+  const book1 = document.getElementById("book1").value.trim();
+  const volume1 = document.getElementById("volume1").value.trim();
+  const content1 = document.getElementById("content1").value.trim();
+  const book2 = document.getElementById("book2").value.trim();
+  const volume2 = document.getElementById("volume2").value.trim();
+  const content2 = document.getElementById("content2").value.trim();
+
+  if (!book1 || !book2 || !content1 || !content2) {
+    alert("請填寫兩本教材名稱及教學內容！");
+    return;
+  }
+
+  const rows = [
+    ["教材名稱", book1, book2],
+    ["冊數／單元", volume1 || "未提供", volume2 || "未提供"],
+    ["教學內容", content1, content2]
+  ];
+
+  document.getElementById("result").innerHTML = rows.map(row => `
+    <tr>
+      <td>${escapeHTML(row[0])}</td>
+      <td>${escapeHTML(row[1])}</td>
+      <td>${escapeHTML(row[2])}</td>
+    </tr>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function copyTable() {
+  const rows = document.querySelectorAll("#result tr");
+  const text = Array.from(rows).map(row =>
+    Array.from(row.cells).map(cell => cell.innerText).join("\t")
+  ).join("\n");
+
+  if (text.includes("請先輸入教材資料")) {
+    alert("請先建立比較表！");
+    return;
+  }
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("比較結果已複製！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+<section style="margin: 25px 0; padding: 20px; background: #eef3f8; border-radius: 10px;">
+    <h2>COCT 教材詞彙分析輔助</h2>
+
+    <p>
+        使用國教院華語文語料庫分析教材的詞彙級別、
+        詞彙分布及詞表，協助教師評估教材難度。
+    </p>
+
+    <a href="https://coct.naer.edu.tw/"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="display: inline-block; padding: 10px 18px;
+       background: #294c70; color: white;
+       text-decoration: none; border-radius: 6px;">
+        開啟 COCT 詞彙分析
+    </a>
+
+    <h3>使用流程</h3>
+    <ol>
+        <li>複製第一篇教材文章。</li>
+        <li>開啟 COCT，進入「教材編輯輔助系統」。</li>
+        <li>貼上文章並執行查詢。</li>
+        <li>查看詞彙等級分布及詞表。</li>
+        <li>使用相同步驟分析第二篇教材。</li>
+        <li>將分析結果整理到本工具進行比較。</li>
+    </ol>
+
+    <p>
+        注意：COCT 的分析結果是教材難度的參考，
+        不應單獨作為學生能力或教材難度的最終判斷。
+    </p>
+</section>
+</body>
+</html>

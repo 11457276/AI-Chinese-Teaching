@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢字拆解與識字教學工具</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f5f7fa;
+  color: #263445;
+}
+
+header {
+  background: #29465b;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+main {
+  max-width: 800px;
+  margin: 35px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  margin-top: 8px;
+  border: 1px solid #ccd5dd;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 22px;
+  padding: 12px 20px;
+  background: #29465b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover { background: #3c617b; }
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f0f4f7;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #29465b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>漢字拆解與識字教學工具</h1>
+  <p>從字形、部件與字義設計華語識字活動</p>
+</header>
+
+<main>
+
+<h2>漢字教學資料設定</h2>
+
+<label for="character">一、請輸入漢字</label>
+<input id="character" placeholder="例如：休、明、好">
+
+<label for="level">二、學習者程度</label>
+<select id="level">
+  <option>初級</option>
+  <option>中級</option>
+  <option>高級</option>
+</select>
+
+<label for="learner">三、教學對象</label>
+<input id="learner" placeholder="例如：母語為越南語的成人學習者">
+
+<label for="focus">四、教學重點</label>
+<select id="focus">
+  <option>漢字結構與部件分析</option>
+  <option>字形與字義聯想</option>
+  <option>形聲字與部首教學</option>
+  <option>漢字書寫與筆順</option>
+  <option>綜合識字教學</option>
+</select>
+
+<label for="activity">五、希望設計的教學活動</label>
+<textarea id="activity" placeholder="例如：圖片配對、部件拼字、漢字猜謎"></textarea>
+
+<button onclick="generatePrompt()">產生漢字教學提示詞</button>
+
+<div id="result" class="result">
+  產生的提示詞將顯示在這裡。
+</div>
+
+<button onclick="copyPrompt()">複製提示詞</button>
+
+<br>
+<a class="back" href="index.html">← 返回首頁</a>
+
+</main>
+
+<script>
+function generatePrompt() {
+  const character = document.getElementById("character").value.trim();
+  const level = document.getElementById("level").value;
+  const learner = document.getElementById("learner").value.trim();
+  const focus = document.getElementById("focus").value;
+  const activity = document.getElementById("activity").value.trim();
+
+  if (!character) {
+    alert("請輸入漢字！");
+    return;
+  }
+
+  const prompt =
+`請設計一份適合華語學習者的漢字識字教學內容。
+
+【基本資料】
+漢字：${character}
+學習者程度：${level}
+教學對象：${learner || "未指定"}
+教學重點：${focus}
+
+【教學設計要求】
+1. 說明漢字的正確字義與常見用法。
+2. 分析漢字的結構與部件。
+3. 說明部件的功能，並區分字形分析與字源解釋。
+4. 提供常見詞語與簡單例句。
+5. 設計適合學習者程度的識字活動。
+6. 提供圖片或視覺教材建議。
+7. 使用繁體中文，解釋清楚且避免錯誤的字源推測。
+8. 若漢字具有多種分析方式，請說明其差異。
+
+【活動需求】
+${activity || "請設計一個有趣且容易操作的識字活動。"}
+
+請將內容整理成教師可以直接使用的教學材料。`;
+
+  document.getElementById("result").textContent = prompt;
+}
+
+function copyPrompt() {
+  const result = document.getElementById("result").textContent;
+
+  if (result === "產生的提示詞將顯示在這裡。") {
+    alert("請先產生提示詞！");
+    return;
+  }
+
+  navigator.clipboard.writeText(result)
+    .then(() => alert("提示詞已複製！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+
+</body>
+</html>

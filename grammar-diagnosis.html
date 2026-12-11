@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法偏誤診斷與練習生成器</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f5f7fa;
+  color: #263445;
+}
+
+header {
+  background: #29465b;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+main {
+  max-width: 800px;
+  margin: 35px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  margin-top: 8px;
+  border: 1px solid #ccd5dd;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 22px;
+  padding: 12px 20px;
+  background: #29465b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover { background: #3c617b; }
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f0f4f7;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #29465b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>語法偏誤診斷與練習生成器</h1>
+  <p>分析學習者的語法錯誤，設計適合的練習活動</p>
+</header>
+
+<main>
+
+<h2>語法偏誤資料設定</h2>
+
+<label for="sentence">一、請輸入學生的句子</label>
+<textarea id="sentence" placeholder="例如：我昨天去學校了嗎？"></textarea>
+
+<label for="correct">二、教師提供的正確句子（選填）</label>
+<input id="correct" placeholder="例如：我昨天去學校了。">
+
+<label for="level">三、學習者程度</label>
+<select id="level">
+  <option>初級</option>
+  <option>中級</option>
+  <option>高級</option>
+</select>
+
+<label for="mother">四、學習者母語</label>
+<input id="mother" placeholder="例如：越南語">
+
+<label for="focus">五、診斷重點</label>
+<select id="focus">
+  <option>語序錯誤</option>
+  <option>詞彙使用錯誤</option>
+  <option>助詞使用錯誤</option>
+  <option>時態與體貌錯誤</option>
+  <option>句型結構錯誤</option>
+  <option>綜合語法診斷</option>
+</select>
+
+<label for="number">六、希望生成的練習題數量</label>
+<select id="number">
+  <option>3 題</option>
+  <option>5 題</option>
+  <option>8 題</option>
+  <option>10 題</option>
+</select>
+
+<button onclick="generatePrompt()">產生診斷提示詞</button>
+
+<div id="result" class="result">
+  產生的提示詞將顯示在這裡。
+</div>
+
+<button onclick="copyPrompt()">複製提示詞</button>
+
+<br>
+<a class="back" href="index.html">← 返回首頁</a>
+
+</main>
+
+<script>
+function generatePrompt() {
+  const sentence = document.getElementById("sentence").value.trim();
+  const correct = document.getElementById("correct").value.trim();
+  const level = document.getElementById("level").value;
+  const mother = document.getElementById("mother").value.trim();
+  const focus = document.getElementById("focus").value;
+  const number = document.getElementById("number").value;
+
+  if (!sentence) {
+    alert("請輸入學生的句子！");
+    return;
+  }
+
+  const prompt =
+`You are an experienced Mandarin Chinese language teacher.
+
+Please analyze the following learner sentence and design teaching exercises.
+
+【Learner Information】
+Learner sentence: ${sentence}
+Teacher-provided correct sentence: ${correct || "Not provided"}
+Learner level: ${level}
+Learner's first language: ${mother || "Not specified"}
+Diagnostic focus: ${focus}
+
+【Analysis Requirements】
+1. Identify whether the sentence contains a grammatical error.
+2. If an error exists, provide the corrected sentence.
+3. Explain the grammatical problem clearly.
+4. Identify the possible source of the error, but do not assume it is caused by the learner's first language without evidence.
+5. Explain the relevant Chinese grammar rule.
+6. Provide additional correct example sentences.
+7. If the original sentence is acceptable in a particular context, explain that context instead of labeling it incorrect.
+
+【Exercise Design】
+Create ${number} exercises based on the diagnosed grammar point.
+
+Include:
+- Multiple-choice questions.
+- Sentence correction.
+- Fill-in-the-blank exercises.
+- Answer key with explanations.
+
+【Teaching Requirements】
+Use Traditional Chinese.
+Adjust explanations to the learner's proficiency level.
+Make the exercises practical and suitable for Mandarin language teaching.
+
+Organize the response with clear headings.`;
+
+  document.getElementById("result").textContent = prompt;
+}
+
+function copyPrompt() {
+  const result = document.getElementById("result").textContent;
+
+  if (result === "產生的提示詞將顯示在這裡。") {
+    alert("請先產生診斷提示詞！");
+    return;
+  }
+
+  navigator.clipboard.writeText(result)
+    .then(() => alert("提示詞已複製！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+
+</body>
+</html>

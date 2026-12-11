@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語情境對話與角色扮演生成器</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 30px;
+    color: #263445;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+h1 { color: #294c70; }
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    box-sizing: border-box;
+    border: 1px solid #ccd3dc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+textarea { min-height: 85px; }
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #294c70;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+button:hover { background: #1c3855; }
+#output {
+    margin-top: 20px;
+    padding: 18px;
+    background: #eef3f8;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>華語情境對話與角色扮演生成器</h1>
+    <p>輸入教學情境與角色，產生華語對話活動的英文提示詞。</p>
+
+    <label>教學情境</label>
+    <input id="situation" placeholder="例如：在餐廳點餐">
+
+    <label>學習者程度</label>
+    <select id="level">
+        <option>初級</option>
+        <option>中級</option>
+        <option>高級</option>
+    </select>
+
+    <label>角色設定</label>
+    <input id="roles" placeholder="例如：服務生、顧客">
+
+    <label>對話主題或任務</label>
+    <textarea id="task" placeholder="例如：詢問菜單、點餐、確認價格"></textarea>
+
+    <label>希望練習的詞語或語法</label>
+    <textarea id="grammar" placeholder="例如：我要……、請問……多少錢？"></textarea>
+
+    <label>對話長度</label>
+    <select id="length">
+        <option>簡短（約 6 句）</option>
+        <option>中等（約 10 句）</option>
+        <option>較長（約 15 句）</option>
+    </select>
+
+    <button onclick="generatePrompt()">產生英文 Prompt</button>
+    <button onclick="copyPrompt()">複製 Prompt</button>
+
+    <div id="output">產生的 Prompt 將顯示在這裡。</div>
+</div>
+
+<script>
+function generatePrompt() {
+    const situation = document.getElementById("situation").value.trim();
+    const level = document.getElementById("level").value;
+    const roles = document.getElementById("roles").value.trim();
+    const task = document.getElementById("task").value.trim();
+    const grammar = document.getElementById("grammar").value.trim();
+    const length = document.getElementById("length").value;
+
+    if (!situation || !roles || !task) {
+        alert("請至少填寫教學情境、角色設定與對話任務！");
+        return;
+    }
+
+    const prompt = `You are an experienced Chinese language teaching material designer.
+
+Create a practical Mandarin Chinese role-play activity based on the following information.
+
+Teaching situation: ${situation}
+Learner proficiency: ${level}
+Roles: ${roles}
+Communication task: ${task}
+Target vocabulary or grammar: ${grammar || "Choose suitable language features for the learner's level."}
+Dialogue length: ${length}
+
+Please provide:
+1. A brief description of the real-life situation.
+2. Clear role cards with different goals and information for each participant.
+3. A natural Mandarin Chinese dialogue suitable for the specified level.
+4. Useful vocabulary and sentence patterns with English explanations.
+5. Role-play instructions for students.
+6. One follow-up variation that encourages students to communicate creatively.
+
+Teaching requirements:
+- Use Traditional Chinese characters.
+- Match the vocabulary and grammar difficulty to the learner's level.
+- Make the conversation natural and realistic.
+- Give each role a meaningful communicative purpose.
+- Avoid unnecessarily difficult expressions.
+- Present the output in a clear and classroom-ready format.`;
+
+    document.getElementById("output").textContent = prompt;
+}
+
+function copyPrompt() {
+    const text = document.getElementById("output").textContent;
+
+    if (text === "產生的 Prompt 將顯示在這裡。") {
+        alert("請先產生 Prompt！");
+        return;
+    }
+
+    navigator.clipboard.writeText(text)
+        .then(() => alert("Prompt 已複製！"))
+        .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+
+<section style="margin: 25px 0; padding: 20px; background: #eef3f8; border-radius: 10px;">
+    <h2>TurboScribe 語音轉文字輔助</h2>
+
+    <p>
+        將華語對話錄音或影片轉換成文字，
+        作為情境對話、聽力教材及角色扮演活動的素材。
+    </p>
+
+    <a href="https://turboscribe.ai/zh-TW/"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="display: inline-block; padding: 10px 18px;
+       background: #294c70; color: white;
+       text-decoration: none; border-radius: 6px;">
+        開啟 TurboScribe
+    </a>
+
+    <h3>使用流程</h3>
+    <ol>
+        <li>準備華語對話錄音或影片。</li>
+        <li>開啟 TurboScribe 並上傳檔案。</li>
+        <li>將語音轉換成文字。</li>
+        <li>複製轉錄結果。</li>
+        <li>將文字貼入本工具的對話任務欄位。</li>
+        <li>產生角色扮演活動及教學 Prompt。</li>
+    </ol>
+
+    <p>
+        注意：轉錄結果可能有辨識錯誤，
+        教師應先檢查文字內容，再用於教學。
+    </p>
+</section>
+
+</body>
+</html>

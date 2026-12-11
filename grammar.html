@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>語法簡報製作提示詞生成器</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: #f5f7fa;
+      color: #263445;
+    }
+
+    header {
+      background: #29465b;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 750px;
+      margin: 35px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      margin-top: 8px;
+      border: 1px solid #ccd5dd;
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 22px;
+      padding: 12px 22px;
+      background: #29465b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #3c617b;
+    }
+
+    #result {
+      margin-top: 25px;
+      padding: 18px;
+      background: #f0f4f7;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      color: #29465b;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>語法簡報製作提示詞生成器</h1>
+  <p>根據語法點與例句，自動規劃華語語法教學簡報</p>
+</header>
+
+<main>
+  <h2>教學資料設定</h2>
+
+  <label for="grammar">一、請輸入語法點</label>
+  <input id="grammar" placeholder="例如：才、差不多、一邊……一邊……">
+
+  <label for="example">二、請輸入語法例句</label>
+  <textarea id="example" placeholder="例如：我每天晚上十二點才睡覺。"></textarea>
+
+  <label for="level">三、學習者程度</label>
+  <select id="level">
+    <option>初級</option>
+    <option>中級</option>
+    <option>高級</option>
+  </select>
+
+  <label for="learner">四、教學對象</label>
+  <input id="learner" placeholder="例如：母語為越南語的成人學習者">
+
+  <label for="pages">五、簡報頁數</label>
+  <select id="pages">
+    <option>5 頁</option>
+    <option>8 頁</option>
+    <option>10 頁</option>
+    <option>12 頁</option>
+  </select>
+
+  <label for="style">六、簡報風格</label>
+  <select id="style">
+    <option>簡約專業風格</option>
+    <option>活潑可愛風格</option>
+    <option>圖像豐富風格</option>
+    <option>遊戲互動風格</option>
+  </select>
+
+  <button onclick="generatePrompt()">產生提示詞</button>
+
+  <div id="result">產生的提示詞將顯示在這裡。</div>
+
+  <button onclick="copyPrompt()">複製提示詞</button>
+
+  <br>
+  <a class="back" href="index.html">← 返回首頁</a>
+</main>
+
+<script>
+  function generatePrompt() {
+    const grammar = document.getElementById("grammar").value.trim();
+    const example = document.getElementById("example").value.trim();
+    const level = document.getElementById("level").value;
+    const learner = document.getElementById("learner").value.trim();
+    const pages = document.getElementById("pages").value;
+    const style = document.getElementById("style").value;
+
+    if (!grammar || !example) {
+      alert("請輸入語法點和例句！");
+      return;
+    }
+
+    const prompt =
+`請幫我設計一份華語語法教學簡報。
+
+【教學資料】
+語法點：${grammar}
+例句：${example}
+學習者程度：${level}
+教學對象：${learner || "未指定"}
+簡報頁數：${pages}
+簡報風格：${style}
+
+【教學設計要求】
+1. 使用繁體中文。
+2. 清楚說明語法點的意思與使用情境。
+3. 分析語法結構與句型。
+4. 使用簡單例句解釋語法規則。
+5. 提供正確與錯誤句子的比較。
+6. 設計由簡單到困難的練習活動。
+7. 加入適合學習者理解的圖片建議。
+8. 每頁文字簡潔，避免內容過多。
+9. 內容符合學習者的中文程度。
+
+【簡報安排】
+請依照以下教學流程設計：
+一、情境引導
+二、語法說明
+三、例句分析
+四、練習活動
+五、課堂應用
+
+請按照指定頁數安排每一頁的標題、教學內容與圖片建議。`;
+
+    document.getElementById("result").textContent = prompt;
+  }
+
+  function copyPrompt() {
+    const result = document.getElementById("result").textContent;
+
+    if (result === "產生的提示詞將顯示在這裡。") {
+      alert("請先產生提示詞！");
+      return;
+    }
+
+    navigator.clipboard.writeText(result)
+      .then(() => alert("提示詞已複製！"))
+      .catch(() => alert("複製失敗，請手動選取文字複製。"));
+  }
+</script>
+
+</body>
+</html>

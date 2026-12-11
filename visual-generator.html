@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞示意表徵圖／影片生成器</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f5f7fa;
+  color: #263445;
+}
+
+header {
+  background: #29465b;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+main {
+  max-width: 800px;
+  margin: 35px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  margin-top: 8px;
+  border: 1px solid #ccd5dd;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 22px;
+  padding: 12px 22px;
+  background: #29465b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover { background: #3c617b; }
+
+.result {
+  margin-top: 25px;
+  padding: 18px;
+  background: #f0f4f7;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  color: #29465b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>生詞示意表徵圖／影片生成器</h1>
+  <p>根據華語生詞設計視覺化教學素材提示詞</p>
+</header>
+
+<main>
+  <h2>視覺素材設定</h2>
+
+  <label for="word">一、請輸入華語生詞</label>
+  <input id="word" placeholder="例如：雨傘">
+
+  <label for="meaning">二、生詞意思或教學情境</label>
+  <textarea id="meaning" placeholder="例如：下雨時用來遮雨的工具。"></textarea>
+
+  <label for="level">三、學習者程度</label>
+  <select id="level">
+    <option>初級</option>
+    <option>中級</option>
+    <option>高級</option>
+  </select>
+
+  <label for="type">四、希望生成的素材</label>
+  <select id="type">
+    <option value="image">教學圖片（Image）</option>
+    <option value="video">教學影片（Video）</option>
+  </select>
+
+  <label for="style">五、視覺風格</label>
+  <select id="style">
+    <option>寫實照片風格</option>
+    <option>簡單卡通插畫風格</option>
+    <option>兒童繪本風格</option>
+    <option>教育資訊圖表風格</option>
+  </select>
+
+  <label for="details">六、其他需求（選填）</label>
+  <textarea id="details" placeholder="例如：畫面中只有一個人，不要出現文字。"></textarea>
+
+  <button onclick="generatePrompt()">產生視覺提示詞</button>
+
+  <div id="result" class="result">產生的提示詞將顯示在這裡。</div>
+
+  <button onclick="copyPrompt()">複製提示詞</button>
+
+  <br>
+  <a class="back" href="index.html">← 返回首頁</a>
+</main>
+
+<script>
+function generatePrompt() {
+  const word = document.getElementById("word").value.trim();
+  const meaning = document.getElementById("meaning").value.trim();
+  const level = document.getElementById("level").value;
+  const type = document.getElementById("type").value;
+  const style = document.getElementById("style").value;
+  const details = document.getElementById("details").value.trim();
+
+  if (!word || !meaning) {
+    alert("請輸入生詞及其意思或教學情境！");
+    return;
+  }
+
+  let prompt = "";
+
+  if (type === "image") {
+    prompt =
+`Create an educational image for teaching Mandarin Chinese vocabulary.
+
+Vocabulary: ${word}
+Meaning and teaching context: ${meaning}
+Learner level: ${level}
+Visual style: ${style}
+
+Visual requirements:
+1. Clearly show the meaning of the vocabulary through an understandable scene.
+2. Use a simple and recognizable visual composition.
+3. Make the main object or action the focus.
+4. Use a clean background without unnecessary distractions.
+5. Do not include Chinese characters, subtitles, or watermarks.
+6. Make the image suitable for Mandarin language learners.
+
+Additional requirements: ${details || "No additional requirements."}`;
+  } else {
+    prompt =
+`Create a short educational video for teaching Mandarin Chinese vocabulary.
+
+Vocabulary: ${word}
+Meaning and teaching context: ${meaning}
+Learner level: ${level}
+Visual style: ${style}
+
+Video requirements:
+1. Show a clear scene that demonstrates the meaning of the vocabulary.
+2. Include the relevant object, person, or action.
+3. Show the action in a natural and easy-to-understand sequence.
+4. Use a simple background and clear visual focus.
+5. Avoid unnecessary dialogue, text, subtitles, and watermarks.
+6. Keep the video suitable for Mandarin language learners.
+
+Additional requirements: ${details || "No additional requirements."}`;
+  }
+
+  document.getElementById("result").textContent = prompt;
+}
+
+function copyPrompt() {
+  const result = document.getElementById("result").textContent;
+
+  if (result === "產生的提示詞將顯示在這裡。") {
+    alert("請先產生提示詞！");
+    return;
+  }
+
+  navigator.clipboard.writeText(result)
+    .then(() => alert("提示詞已複製！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+
+</body>
+</html>

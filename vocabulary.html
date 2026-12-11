@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生詞簡報製作提示詞生成器</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: #f5f7fa;
+      color: #263445;
+    }
+
+    header {
+      background: #29465b;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 750px;
+      margin: 35px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      margin-top: 8px;
+      border: 1px solid #ccd5dd;
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 22px;
+      padding: 12px 22px;
+      background: #29465b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #3c617b;
+    }
+
+    #result {
+      margin-top: 25px;
+      padding: 18px;
+      background: #f0f4f7;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      color: #29465b;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>生詞簡報製作提示詞生成器</h1>
+  <p>輸入教學資料，自動產生 AI 簡報製作提示詞</p>
+</header>
+
+<main>
+  <h2>教學資料設定</h2>
+
+  <label for="words">一、請輸入生詞</label>
+  <textarea id="words" placeholder="例如：蘋果、香蕉、葡萄"></textarea>
+
+  <label for="level">二、學習者程度</label>
+  <select id="level">
+    <option>初級</option>
+    <option>中級</option>
+    <option>高級</option>
+  </select>
+
+  <label for="learner">三、教學對象</label>
+  <input id="learner" placeholder="例如：母語為越南語的成人學習者">
+
+  <label for="pages">四、簡報頁數</label>
+  <select id="pages">
+    <option>5 頁</option>
+    <option>8 頁</option>
+    <option>10 頁</option>
+    <option>12 頁</option>
+  </select>
+
+  <label for="style">五、簡報風格</label>
+  <select id="style">
+    <option>簡約專業風格</option>
+    <option>活潑可愛風格</option>
+    <option>圖像豐富風格</option>
+    <option>遊戲互動風格</option>
+  </select>
+
+  <button onclick="generatePrompt()">產生提示詞</button>
+
+  <div id="result">產生的提示詞將顯示在這裡。</div>
+
+  <button onclick="copyPrompt()">複製提示詞</button>
+
+  <br>
+  <a class="back" href="index.html">← 返回首頁</a>
+</main>
+
+<script>
+  function generatePrompt() {
+    const words = document.getElementById("words").value.trim();
+    const level = document.getElementById("level").value;
+    const learner = document.getElementById("learner").value.trim();
+    const pages = document.getElementById("pages").value;
+    const style = document.getElementById("style").value;
+
+    if (!words) {
+      alert("請先輸入生詞！");
+      return;
+    }
+
+    const prompt =
+`請幫我設計一份華語生詞教學簡報。
+
+【教學資料】
+生詞：${words}
+學習者程度：${level}
+教學對象：${learner || "未指定"}
+簡報頁數：${pages}
+簡報風格：${style}
+
+【設計要求】
+1. 使用繁體中文。
+2. 解釋每個生詞的意思與詞性。
+3. 提供簡單、自然的例句。
+4. 加入適合學習者理解的圖片建議。
+5. 設計簡單的課堂練習。
+6. 每頁文字簡潔，避免內容過多。
+7. 內容符合學習者的中文程度。
+
+請按照簡報頁數安排每一頁的標題、教學內容與圖片建議。`;
+
+    document.getElementById("result").textContent = prompt;
+  }
+
+  function copyPrompt() {
+    const result = document.getElementById("result").textContent;
+
+    if (result === "產生的提示詞將顯示在這裡。") {
+      alert("請先產生提示詞！");
+      return;
+    }
+
+    navigator.clipboard.writeText(result)
+      .then(() => alert("提示詞已複製！"))
+      .catch(() => alert("複製失敗，請手動選取文字複製。"));
+  }
+</script>
+
+</body>
+</html>
